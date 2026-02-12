@@ -64,12 +64,12 @@ class ScenarioLoader:
         description = task_data.get("description", "No description provided")
         today = raw_data.get("today") or task_data.get("today")
 
-        gmail_state = raw_data.get("gmail-clone")
-        calendar_state = raw_data.get("calendar-clone")
+        gomail_state = raw_data.get("gomail")
+        calendar_state = raw_data.get("gocalendar")
 
-        if gmail_state is None or calendar_state is None:
+        if gomail_state is None or calendar_state is None:
             raise ValueError(
-                "Scenario data must define both 'gmail-clone' and 'calendar-clone' states"
+                "Scenario data must define both 'gomail' and 'gocalendar' states"
             )
 
         metadata = ScenarioMetadata(
